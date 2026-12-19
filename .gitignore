@@ -1,0 +1,10 @@
+# результаты сборки
+dist/
+build/app.res
+*.pdb
+
+# редакторы и система
+.vs/
+*.user
+Thumbs.db
+Desktop.ini
