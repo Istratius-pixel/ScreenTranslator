@@ -9,7 +9,8 @@ Google Lens / Circle to Search for your desktop: hold **Shift** and drag a recta
 becomes selectable. Copy it with **Ctrl+C** (works on images, videos and interfaces that normally can't be copied) or
 translate it **in place**: the translation replaces the original lines right inside the frame. Recognition is offline
 (built-in Windows OCR); only the text you send for translation goes online. The interface is in Russian.
-[Download](https://github.com/Istratius-pixel/ScreenTranslator/releases/latest) · [Build from source](#сборка)
+Free to use, modify and share (MIT).
+[Download](https://github.com/Istratius-pixel/ScreenTranslator/releases/latest) · [Build from source](#сборка) · [License](LICENSE)
 
 ## Что умеет
 
@@ -36,8 +37,9 @@ translate it **in place**: the translation replaces the original lines right ins
 **Требования:** Windows 10 / 11 со встроенным .NET Framework 4.8 (в Windows 10 он входит в систему начиная с версии 1903,
 в Windows 11 — всегда). Клавиша активации и язык перевода настраиваются.
 
-1. Скачайте `ScreenTranslator.exe` со страницы [Releases](https://github.com/Istratius-pixel/ScreenTranslator/releases/latest)
-   (или соберите сами — см. [Сборку](#сборка)) и запустите — приложение появится в трее. Установщик не нужен.
+1. Скачайте `ScreenTranslator.exe` — готовый файл лежит прямо в репозитории в папке `dist/` и на странице
+   [Releases](https://github.com/Istratius-pixel/ScreenTranslator/releases/latest) (или соберите сами — см.
+   [Сборку](#сборка)) — и запустите его: приложение появится в трее. Установщик не нужен.
 2. Зажмите **Shift** и, не отпуская, протяните левой кнопкой мыши область с текстом. Отпустите кнопку —
    поверх области появится рамка.
 3. Чтобы скопировать: выделите слова мышью и нажмите **Ctrl+C**.
@@ -54,7 +56,7 @@ translate it **in place**: the translation replaces the original lines right ins
 
 | Действие | Как |
 | --- | --- |
-| Выделить область | Зажать клавишу активации (Shift) + протянуть левой кнопкой мыши; либо — если в настройках выбран режим горячей клавиши — нажать Ctrl+Alt+T и протянуть; либо двойной клик по значку в трее |
+| Выделить область | Зажать Shift + протянуть левой кнопкой мыши; либо двойной клик по значку в трее |
 | Отменить выделение | Esc, правая/средняя кнопка мыши |
 | Выделить слово / строку / всё | Клик / двойной / тройной клик; протягивание от слова до слова |
 | Скопировать | Ctrl+C (выделенное или весь текст рамки) |
@@ -69,8 +71,8 @@ translate it **in place**: the translation replaces the original lines right ins
 
 Открываются из трея (или `ScreenTranslator.exe --settings`):
 
-- **Запуск** — удержание клавиши (Shift, Ctrl, Alt, F9, F8, F10, Ё/`, Caps Lock) или горячая клавиша с
-  последующим выделением мышью (по умолчанию Ctrl+Alt+T, можно задать свою).
+- **Запуск** — клавиша, которую зажимают перед выделением: Shift (по умолчанию), Ctrl, Alt, F9, F8, F10,
+  Ё/` или Caps Lock.
 - **Распознавание текста** — исходный язык: «Авто (определять по алфавиту)» или конкретный язык из установленных
   в Windows. Кнопка «Установить ещё языки…» открывает параметры языка Windows; сам движок офлайн.
   В режиме «Авто» при смешанном тексте строки на другом алфавите подхватываются у соответствующего языкового движка.
@@ -128,10 +130,15 @@ ScreenTranslator.exe                 запустить в фоне (трей)
 
 ## Устройство
 
-- `src\Native.cs` — P/Invoke: хуки клавиатуры и мыши, DPI, горячие клавиши, layered-окна, SendInput.
+- `src\Native.cs` — P/Invoke: хуки клавиатуры и мыши, DPI, layered-окна, SendInput.
 - `src\App.cs` — жизненный цикл: трей, хуки, сценарии захвата, распознавание, перевод.
 - `src\SelectionForm.cs` — затемняющий оверлей с «дыркой» выделения.
 - `src\LensForm.cs` — рамка-объектив: прозрачное окно (UpdateLayeredWindow), выделение слов, плашки перевода, пилюля.
 - `src\OcrService.cs` — WinRT OCR с автоопределением алфавита и построчным слиянием движков.
 - `src\Translator.cs` — Google (clients5), MyMemory (резерв), DeepL, Yandex, OpenAI-совместимые API.
 - `src\Settings.cs`, `src\SettingsForm.cs`, `src\Theme.cs`, `src\Languages.cs`, `src\Capture.cs`, `src\Json.cs`, `src\Log.cs`.
+
+## Лицензия
+
+[MIT](LICENSE): программу можно свободно использовать, изменять и распространять, в том числе в своих проектах, —
+с сохранением уведомления об авторстве. Улучшения приветствуются: заводите issue или pull request.
